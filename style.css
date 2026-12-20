@@ -1,0 +1,306 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #edf8fa;
+    color: #194b60;
+}
+
+/* Боковое меню*/
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background-color: #d0f0eb;
+    padding: 30px 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 50px;
+}
+
+.menu a {
+    display: block;
+    text-decoration: none;
+    color: #194b60;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+}
+
+.menu a:hover {
+    background-color: #b6e5df;
+}
+
+/*Осн часть сайта */
+
+.main {
+    margin-left: 240px;
+    padding: 35px;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #668d9a;
+    margin-bottom: 30px;
+}
+
+/*Карточки показателей */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 3px 12px rgba(80, 150, 160, 0.10);
+}
+
+.card h3 {
+    font-size: 17px;
+    font-weight: normal;
+}
+
+.value {
+    font-size: 30px;
+    font-weight: bold;
+    color: #269391;
+}
+
+/*Блок кач-ва воздуха */
+
+.air-status {
+    background: linear-gradient(120deg, #c9f0e7, #d5eff9);
+    padding: 30px;
+    border-radius: 25px;
+    margin-bottom: 25px;
+    transition: background 0.4s ease;
+}
+
+/*Фон в зависимости от качества воздуха*/
+
+.air-status.good-bg {
+    background: linear-gradient(120deg, #c9f0e7, #d5eff9);
+}
+
+.air-status.medium-bg {
+    background: linear-gradient(120deg, #fff2c9, #fff8df);
+}
+
+.air-status.bad-bg {
+    background: linear-gradient(120deg, #f8d5d5, #ffe8e8);
+}
+.air-status h2 {
+    font-size: 27px;
+    margin-top: 0;
+}
+
+.good {
+    color: #239d79;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/*Адаптация для телефона */
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+/*Цвета оценки кач-ва воздуха*/
+#air-status.good {
+    color: #31966b;
+}
+
+#air-status.medium {
+    color: #d69b28;
+}
+
+#air-status.bad {
+    color: #d9534f;
+}
+/* Блок с графиками */
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* Карточки графиков */
+
+.charts .card {
+    background: linear-gradient(135deg, #ffffff, #f0faf8);
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 5px 20px rgba(100, 160, 150, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Эффект при наведении */
+
+.charts .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(100, 160, 150, 0.18);
+}
+
+/* Заголовки графиков */
+
+.charts .card h3 {
+    color: #477f78;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 700px) {
+    .charts {
+        grid-template-columns: 1fr;
+    }
+}
+/* Выбор периода статистики */
+
+.period-filter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0 25px;
+    flex-wrap: wrap;
+}
+
+.period-filter label {
+    color: #477f78;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.period-filter select {
+    padding: 11px 16px;
+    border: 1px solid #c5e5dd;
+    border-radius: 12px;
+    background: #f0faf8;
+    color: #477f78;
+    font-size: 15px;
+    cursor: pointer;
+    outline: none;
+}
+
+.period-filter select:focus {
+    border-color: #83c9b5;
+    box-shadow: 0 0 5px rgba(131, 201, 181, 0.4);
+}
+/* Раздел советов */
+
+#tips {
+    margin-top: 40px;
+}
+
+#tips h2 {
+    color: #477f78;
+    margin-bottom: 10px;
+}
+
+#tips .cards {
+    margin-top: 25px;
+}
+
+#tips .card {
+    background: linear-gradient(135deg, #ffffff, #f0faf8);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(100, 160, 150, 0.12);
+    transition: transform 0.3s ease;
+}
+
+#tips .card:hover {
+    transform: translateY(-4px);
+}
+
+#tips .card h3 {
+    color: #477f78;
+    margin-bottom: 15px;
+}
+
+#tips .card p {
+    color: #397f91;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #d5eceb;
+}
+
+#air-advice {
+    color: #536b68;
+    line-height: 1.7;
+}
+
+#settings {
+    margin-top: 40px;
+}
+
+#settings h2 {
+    color: #477f78;
+}
+
+#settings select {
+    margin-top: 15px;
+    padding: 12px 16px;
+    border: 1px solid #c5e2df;
+    border-radius: 12px;
+    background-color: #f0faf8;
+    color: #477f78;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#about {
+    margin-top: 40px;
+}
+
+#about h2 {
+    color: #477f78;
+}
+
+#about .cards {
+    margin-top: 25px;
+}
+
+#about .card h3 {
+    color: #397f91;
+    margin-bottom: 15px;
+}
+
+#about .card p {
+    color: #536b68;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}

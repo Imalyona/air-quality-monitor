@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Мониторинг качества воздуха</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Боковое меню-->
+     <aside class="sidebar">
+        
+        <div class="logo">
+            Air Quality<br>
+            Monitor
+        </div>
+
+        <nav class="menu">
+            <a href="#home">Главная</a>
+            <a href="#statistics">Статистика</a>
+            <a href="#tips">Советы</a>
+            <a href="#settings">Настройки</a>
+            <a href="#about">О проекте</a>
+        </nav>
+
+     </aside>
+
+     <!-- Осн часть сайта -->
+      <main class="main" id="home">
+        <h1>Мониторинг качества воздуха</h1>
+
+        <p class="subtitle">
+            Забота о вашем здоровье
+        </p>
+
+        <!-- Общее состояние воздуха-->
+        <section class="air-status">
+            <h2>Качество воздуха</h2>
+            <p class="good" id="air-status">Загрузка...</p>
+            <p id="air-message">Ожидание показаний датчиков</p>
+        </section>
+
+        <!-- Показатели датчиков -->
+         <h2>Текущие показатели</h2>
+         <section class="cards">
+
+            <div class="card">
+                <h3>Температура</h3>
+                <p class="value" id="temperature">Загрузка...</p>
+            </div>
+
+            <div class="card">
+                <h3>Влажность</h3>
+                <p class="value" id="humidity">Загрузка...</p>
+            </div>
+
+            <div class="card">
+                <h3>Углекислый газ (CO₂)</h3>
+                <p class="value" id="co2">Загрузка...</p>
+            </div>
+
+            <div class="card">
+                <h3>PM2.5</h3>
+                <p class="value" id="pm25">Загрузка...</p>
+            </div>
+
+             <div class="card">
+                 <h3>PM10</h3>
+                 <p class="value" id="pm10">Загрузка...</p>
+             </div>
+
+         </section>
+
+         <!-- Рекомендуемые показатели -->
+          <h2>Рекомендуемые показатели</h2>
+
+          <section class="cards">
+
+            <div class="card">
+                <h3>Температура</h3>
+                <p class="value">18-24 °C</p>
+                <p>Ориентировочный диапазон</p>
+            </div>
+
+            <div class="card">
+                <h3>Влажность</h3>
+                <p class="value">40-60%</p>
+                <p>Ориентировочный диапазон</p>
+            </div>
+
+            <div class="card">
+                <h3>CO₂</h3>
+                <p class="value">До 1000 ppm</p>
+                <p>Ориентир для помещений</p>
+            </div>
+
+            <div class="card">
+                <h3>PM2.5</h3>
+                <p class="value">До 15 мкг/м³</p>
+                <p>Среднее за 24 часа по рекомендации ВОЗ</p>
+            </div>
+
+            <div class="card">
+                <h3>PM10</h3>
+                <p class="value">До 45 мкг/м³</p>
+                <p>Среднее за 24 часа по рекомендации ВОЗ</p>
+            </div>
+
+          </section>
+
+          <section id="statistics">
+            <h2>Статистика</h2>
+            <p class="subtitle">Изменение показателей за день</p>
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Температура</h3>
+                    <p class="value" id="stat-temperature">Ожидание данных</p>
+                </div>
+
+                <div class="card">
+                    <h3>Влажность</h3>
+                    <p class="value" id="stat-humidity">Ожидание данных</p>
+                </div>
+
+                <div class="card">
+                    <h3>Углекислый газ</h3>
+                    <p class="value" id="stat-co2">Ожидание данных</p>
+                </div>
+
+                <div class="card">
+                    <h3>PM2.5</h3>
+                    <p class="value" id="stat-pm25">Ожидание данных</p>
+                </div>
+
+                <div class="card">
+                    <h3>PM10</h3>
+                    <p class="value" id="stat-pm10">Ожидание данных</p>
+                </div>
+
+            </div>
+              <div class="period-filter">
+                  <label for="period">Период изменений:</label>
+
+                  <select id="period" onchange="loadHistory()">
+                      <option value="30">Последние 30 минут</option>
+                      <option value="1440" selected>Последние 24 часа</option>
+                      <option value="10080">Последние 7 дней</option>
+                      <option value="all">Всё время</option>
+                  </select>
+              </div>
+              <div class="charts">
+    <div class="card">
+        <h3>Температура</h3>
+        <canvas id="temperatureChart"></canvas>
+    </div>
+
+    <div class="card">
+        <h3>Влажность</h3>
+        <canvas id="humidityChart"></canvas>
+    </div>
+
+    <div class="card">
+        <h3>Уровень CO₂</h3>
+        <canvas id="co2Chart"></canvas>
+    </div>
+
+    <div class="card">
+        <h3>Мелкие частицы PM2.5</h3>
+        <canvas id="pm25Chart"></canvas>
+    </div>
+</div>
+
+          </section>
+
+          <!--Раздел советов -->
+          <section id="tips">
+              <h2>Советы по качеству воздуха</h2>
+
+              <p class="subtitle">
+                  Рекомендации на основе показаний датчиков
+              </p>
+
+              <div class="cards">
+                  <div class="card">
+                      <h3>Текущие показатели</h3>
+
+                      <div id="air-advice">
+                          Ожидание показаний датчиков...
+                      </div>
+                  </div>
+
+                  <div class="card">
+                      <h3>Как улучшить качество воздуха?</h3>
+
+                      <p>Регулярно проветривайте помещение.</p>
+                      <p>Следите за уровнем влажности.</p>
+                      <p>Старайтесь уменьшать количество пыли.</p>
+                      <p>Следите за изменением показателей CO2</p>
+                  </div>
+
+              </div>
+
+          </section>
+
+          <!-- Раздел настроек -->
+<section id="settings">
+
+    <h2>Настройки</h2>
+
+    <p class="subtitle">
+        Настройка отображения показателей
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Частота обновления данных</h3>
+
+            <p>Выберите, как часто сайт будет получать новые показания датчиков.</p>
+
+            <select id="update-interval">
+                <option value="2000">Каждые 2 секунды</option>
+                <option value="5000">Каждые 5 секунд</option>
+                <option value="10000">Каждые 10 секунд</option>
+                <option value="30000">Каждые 30 секунд</option>
+            </select>
+
+        </div>
+
+    </div>
+
+</section>
+
+          <!-- Раздел о проекте -->
+<section id="about">
+
+    <h2>О проекте</h2>
+
+    <p class="subtitle">
+        Система мониторинга качества воздуха в помещении
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Цель проекта</h3>
+
+            <p>
+                Разработка системы, которая позволяет следить
+                за качеством воздуха в помещении в режиме реального времени.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Как работает система?</h3>
+
+            <p>
+                Датчики измеряют температуру, влажность,
+                концентрацию углекислого газа и мелких частиц.
+                Полученные данные передаются на компьютер,
+                обрабатываются и отображаются на сайте.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Используемые компоненты</h3>
+
+            <p>Arduino Uno — управление системой.</p>
+            <p>DHT22 — измерение температуры и влажности.</p>
+            <p>MH-Z19C — измерение концентрации CO₂.</p>
+            <p>PMS5003 — измерение концентрации мелких частиц.</p>
+        </div>
+
+        <div class="card">
+            <h3>Возможности сайта</h3>
+
+            <p>Отображение показаний датчиков.</p>
+            <p>Оценка качества воздуха по выбранным ориентирам.</p>
+            <p>История измерений и графики.</p>
+            <p>Автоматические рекомендации.</p>
+            <p>Настройка частоты обновления данных.</p>
+        </div>
+
+    </div>
+
+</section>
+
+      </main>
+
+<script>
+async function updateData() {
+    try {
+        const response = await fetch('/api/data');
+        const data = await response.json();
+        checkAirQuality(data)
+        updateAdvice(data);
+
+        document.getElementById('temperature').textContent =
+            data.temperature !== null ? data.temperature + ' °C' : 'Нет данных';
+
+        document.getElementById('humidity').textContent =
+            data.humidity !== null ? data.humidity + ' %' : 'Нет данных';
+
+        document.getElementById('co2').textContent =
+            data.co2 !== null ? data.co2 + ' ppm' : 'Нет данных';
+
+        document.getElementById('pm25').textContent =
+            data.pm25 !== null ? data.pm25 + ' мкг/м³' : 'Нет данных';
+
+        document.getElementById('pm10').textContent =
+            data.pm10 !== null ? data.pm10 + ' мкг/м³' : 'Нет данных';
+
+        // Обновление карточек статистики
+
+document.getElementById('stat-temperature').textContent =
+    data.temperature !== null ? data.temperature + ' °C' : 'Нет данных';
+
+document.getElementById('stat-humidity').textContent =
+    data.humidity !== null ? data.humidity + ' %' : 'Нет данных';
+
+document.getElementById('stat-co2').textContent =
+    data.co2 !== null ? data.co2 + ' ppm' : 'Нет данных';
+
+document.getElementById('stat-pm25').textContent =
+    data.pm25 !== null ? data.pm25 + ' мкг/м³' : 'Нет данных';
+
+document.getElementById('stat-pm10').textContent =
+    data.pm10 !== null ? data.pm10 + ' мкг/м³' : 'Нет данных';
+
+    } catch (error) {
+        console.log('Ошибка получения данных:', error);
+    }
+}
+function checkAirQuality(data) {
+    const status = document.getElementById('air-status');
+    const message = document.getElementById('air-message');
+
+    const co2 = data.co2;
+    const pm25 = data.pm25;
+
+    if (co2 === null || pm25 === null) {
+        status.textContent = 'Нет данных';
+        message.textContent = 'Ожидание показаний датчиков';
+        return;
+    }
+
+    if (co2 > 1500 || pm25 > 35) {
+        status.textContent = 'Плохое';
+        message.textContent = 'Рекомендуется проветрить помещение';
+        status.className = 'bad';
+        status.parentElement.className = 'air-status bad-bg';
+    }
+    else if (co2 > 1000 || pm25 > 15) {
+        status.textContent = 'Среднее';
+        message.textContent = 'Стоит обратить внимание на качество воздуха';
+        status.className = 'medium';
+        status.parentElement.className = 'air-status medium-bg';
+    }
+    else {
+        status.textContent = 'Хорошее';
+        message.textContent = 'Показатели находятся в пределах выбранных ориентиров';
+        status.className = 'good';
+        status.parentElement.className = 'air-status good-bg'
+    }
+}
+
+function updateAdvice(data) {
+    const advice = document.getElementById('air-advice');
+
+    if (!advice) return;
+
+    if (
+        data.co2 === null ||
+        data.pm25 === null ||
+        data.humidity === null ||
+        data.temperature === null
+    ) {
+        advice.textContent = 'Ожидание показаний датчиков...';
+        return;
+    }
+
+    const messages = [];
+
+    // Проверяем уровень CO2
+    if (data.co2 > 1500) {
+        messages.push('Уровень CO₂ высокий. Рекомендуется проветрить помещение.');
+    } else if (data.co2 > 1000) {
+        messages.push('Уровень CO₂ повышен. Можно проветрить помещение.');
+    }
+
+    // Проверяем PM2.5
+    if (data.pm25 > 35) {
+        messages.push('Повышено содержание мелких частиц PM2.5.');
+    } else if (data.pm25 > 15) {
+        messages.push('Содержание PM2.5 выше выбранного ориентира.');
+    }
+
+    // Проверяем влажность
+    if (data.humidity < 30) {
+        messages.push('Влажность воздуха низкая.');
+    } else if (data.humidity > 60) {
+        messages.push('Влажность воздуха повышенная.');
+    }
+
+    // Проверяем температуру
+    if (data.temperature < 18) {
+        messages.push('Температура ниже выбранного комфортного ориентира.');
+    } else if (data.temperature > 26) {
+        messages.push('Температура выше выбранного комфортного ориентира.');
+    }
+
+    if (messages.length === 0) {
+        advice.textContent =
+            'По выбранным ориентирам значительных отклонений не обнаружено.';
+    } else {
+        advice.innerHTML = messages.map(message =>
+            `<p>${message}</p>`
+        ).join('');
+    }
+}
+updateData();
+
+let updateTimer = setInterval(updateData, 2000);
+
+document.getElementById('update-interval').addEventListener('change', function() {
+
+    clearInterval(updateTimer);
+
+    const interval = Number(this.value);
+
+    updateTimer = setInterval(updateData, interval);
+
+});
+</script>
+<script
+    src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js">
+
+</script>
+<script>
+let charts = {};
+
+async function loadHistory() {
+    try {
+        const response = await fetch('/api/history');
+const history = await response.json();
+
+if (!history.length) {
+    console.log('История измерений пока пуста');
+    return;
+}
+
+// Получаем выбранный период
+const period = document.getElementById('period').value;
+
+// Фильтруем измерения
+let filteredHistory = history;
+
+if (period !== 'all') {
+    const now = new Date();
+    const minutes = Number(period);
+
+    const startTime = new Date(
+        now.getTime() - minutes * 60 * 1000
+    );
+
+    filteredHistory = history.filter(item => {
+        const measurementTime = new Date(
+            item.time.replace(' ', 'T')
+        );
+
+        return measurementTime >= startTime;
+    });
+}
+
+const labels = filteredHistory.map(item => item.time);
+
+        function createChart(id, label, values) {
+            const canvas = document.getElementById(id);
+
+            if (!canvas) return;
+
+            if (charts[id]) {
+                charts[id].data.labels = labels;
+                charts[id].data.datasets[0].data = values;
+                charts[id].update();
+                return;
+            }
+
+            charts[id] = new Chart(canvas, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: label,
+                        data: values,
+                        borderWidth: 2,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true
+                }
+            });
+        }
+
+        createChart('temperatureChart', 'Температура (°C)',
+            filteredHistory.map(item => item.temperature));
+
+        createChart('humidityChart', 'Влажность (%)',
+            filteredHistory.map(item => item.humidity));
+
+        createChart('co2Chart', 'CO₂ (ppm)',
+            filteredHistory.map(item => item.co2));
+
+        createChart('pm25Chart', 'PM2.5',
+            filteredHistory.map(item => item.pm25));
+
+    } catch (error) {
+        console.log('Ошибка загрузки истории:', error);
+    }
+}
+loadHistory();
+setInterval(loadHistory, 10000)
+</script>
+</body>
+</html>
